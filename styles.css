@@ -543,6 +543,7 @@ td input{height:30px}
   .logo{height:28px}
   .hdr-title strong{font-size:13px}
   .hdr-title small{display:none}
+  .hdr-title{display:none}
   .hdr-date{display:none}
   .hdr-right{gap:6px}
 
