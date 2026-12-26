@@ -24,6 +24,7 @@
   --nav-mute:#7aaa8a;
   --nav-w:200px;
   --hdr-h:60px;
+  --mob-nav-h:60px;
   --radius:14px;
   color-scheme:light;
 }
@@ -89,7 +90,7 @@ header{
 }
 .theme-btn:hover{background:var(--soft)}
 
-/* ── Sidebar ── */
+/* ── Sidebar (desktop) ── */
 nav{
   background:var(--nav-bg);
   padding:16px 10px;overflow-y:auto;
@@ -121,7 +122,7 @@ nav button[aria-current=true]{
 }
 nav button[aria-current=true] svg{stroke:#fff}
 
-/* ── SVG icons (scoped to nav + buttons only) ── */
+/* ── SVG icons ── */
 nav svg, .hdr-btn svg, .hdr-menu-btn svg, .theme-btn svg,
 .btn svg, .page-icon svg, .panel h2 svg, .chart-card h3 svg,
 .alert-banner svg, .tbl-toolbar svg, .search-box svg,
@@ -129,7 +130,6 @@ nav svg, .hdr-btn svg, .hdr-menu-btn svg, .theme-btn svg,
   width:18px;height:18px;fill:none;stroke:currentColor;
   stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none
 }
-/* chart SVGs must NOT inherit the icon stroke */
 .chart-card svg { stroke:none; fill:none }
 .chart-card h3 svg { stroke:currentColor; fill:none; width:14px; height:14px }
 
@@ -207,10 +207,10 @@ main{padding:28px;min-width:0;overflow-y:auto}
 .bar b{font-weight:600;color:var(--acc);white-space:nowrap}
 
 /* ── Tables ── */
-.scroll{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--card);box-shadow:0 1px 4px #0000000a}
-.tbl-toolbar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto;border-radius:var(--radius);border:1px solid var(--line);background:var(--card);box-shadow:0 1px 4px #0000000a;-webkit-overflow-scrolling:touch}
+.tbl-toolbar{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
 .search-box{
-  flex:1;display:flex;align-items:center;gap:8px;
+  flex:1;min-width:140px;display:flex;align-items:center;gap:8px;
   background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 12px;
 }
 .search-box input{border:0;background:none;font:inherit;color:var(--ink);width:100%;outline:none;font-size:13px}
@@ -301,25 +301,7 @@ input.has-error,select.has-error{border-color:var(--warn)!important;box-shadow:0
   body.printing-label .barcode-label.print-selected{display:flex;border:0}
 }
 
-/* ── Mobile ── */
-@media(max-width:720px){
-  body{display:flex;flex-direction:column}
-  nav{flex-direction:row;overflow-x:auto;padding:6px 8px;border-right:0;border-bottom:2px solid var(--nav-hover);gap:4px}
-  .nav-logo,.nav-section{display:none}
-  nav button{width:auto;padding:7px 12px;font-size:12px}
-  main{padding:14px}
-  .cards{grid-template-columns:repeat(2,1fr);gap:10px}
-  .card{padding:14px 16px}
-  .card strong{font-size:24px}
-  #toast{left:12px;right:12px;bottom:12px}
-}
-@media(max-width:480px){
-  .cards{grid-template-columns:1fr 1fr}
-  form .btn{justify-self:stretch}
-  th,td{padding:9px 12px;font-size:12px}
-}
-
-/* ── Alignment polish ── */
+/* ── Desktop alignment polish ── */
 main{width:100%;max-width:1300px;margin:0 auto}
 @media(min-width:721px){nav{position:sticky;top:var(--hdr-h);height:calc(100vh - var(--hdr-h))}}
 .hdr-btn,.theme-btn{height:36px}
@@ -336,16 +318,6 @@ td input{height:30px}
 .panel{min-width:0;overflow-x:auto}
 .bar{grid-template-columns:minmax(0,1.2fr) 1fr 80px}
 .bar b{text-align:right}
-@media(max-width:720px){
-  form .btn{justify-self:stretch}
-  .hdr-date{display:none}
-  header{gap:8px;padding:0 12px}
-  .logo{height:30px}
-  .hdr-right{gap:5px}
-  .hdr-btn svg{display:none}
-  main{max-width:none}
-  .page-hdr h1{font-size:18px}
-}
 
 /* Invoice line table */
 #inv-line-tbl td { padding:5px 8px; border-bottom:1px solid var(--line); vertical-align:middle; }
@@ -372,3 +344,234 @@ td input{height:30px}
 .svg-bar-val{font-size:12px;fill:#4a5a4c;font-family:inherit;font-weight:500;stroke:none}
 .svg-hbar-label{font-size:12px;fill:#4a5a4c;font-family:inherit;font-weight:500;stroke:none}
 .svg-hbar-val{font-size:12px;font-family:inherit;font-weight:500;stroke:none}
+
+
+/* ══════════════════════════════════════════════════════
+   MOBILE — proper phone experience (≤ 720px)
+══════════════════════════════════════════════════════ */
+@media(max-width:720px){
+
+  /* Layout: stack header + content, bottom nav bar */
+  body{
+    display:flex;
+    flex-direction:column;
+    min-height:100vh;
+    padding-bottom:var(--mob-nav-h); /* space for bottom nav */
+  }
+
+  /* ── Header ── */
+  header{
+    gap:10px;
+    padding:0 14px;
+    height:var(--hdr-h);
+    flex-shrink:0;
+  }
+  .logo{height:30px}
+  .hdr-title strong{font-size:13px}
+  .hdr-title small{display:none}
+  .hdr-date{display:none}
+  .hdr-right{gap:6px}
+  /* Hide text labels on header buttons, keep icons */
+  .hdr-btn{
+    padding:0 10px;
+    font-size:0;        /* hide text */
+    gap:0;
+  }
+  .hdr-btn svg{
+    display:block;
+    width:18px;height:18px;
+    font-size:initial; /* restore size for svg */
+  }
+
+  /* ── Sidebar → Bottom Navigation Bar ── */
+  nav{
+    position:fixed;
+    bottom:0;left:0;right:0;
+    height:var(--mob-nav-h);
+    flex-direction:row;
+    overflow-x:auto;
+    overflow-y:hidden;
+    padding:0 4px;
+    gap:0;
+    border-top:1px solid #ffffff20;
+    border-right:none;
+    z-index:200;
+    /* hide scrollbar */
+    scrollbar-width:none;
+    -ms-overflow-style:none;
+  }
+  nav::-webkit-scrollbar{display:none}
+
+  .nav-logo,.nav-section{display:none}
+
+  nav button{
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:3px;
+    padding:6px 10px;
+    min-width:60px;
+    width:auto;
+    flex:0 0 auto;
+    border-radius:10px;
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:0;
+    white-space:nowrap;
+    color:var(--nav-mute);
+    height:100%;
+  }
+  nav button svg{
+    width:20px;height:20px;
+    stroke:var(--nav-mute);
+    transition:stroke .15s, transform .15s;
+  }
+  nav button:hover svg, nav button[aria-current=true] svg{
+    stroke:var(--nav-ink);
+    transform:scale(1.1);
+  }
+  nav button[aria-current=true]{
+    background:transparent;
+    color:#fff;
+  }
+  nav button[aria-current=true] svg{stroke:#fff}
+
+  /* ── Main content ── */
+  main{
+    padding:14px 14px 20px;
+    max-width:none;
+    flex:1;
+    overflow-y:auto;
+  }
+
+  /* ── Page header ── */
+  .page-hdr{margin-bottom:16px}
+  .page-hdr h1{font-size:18px}
+
+  /* ── KPI Cards: 2×2 grid on phone ── */
+  .cards{
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin-bottom:16px;
+  }
+  .card{
+    padding:14px;
+    gap:10px;
+    border-radius:12px;
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .card strong{font-size:24px}
+  .card span{font-size:11px}
+  .ic{width:36px;height:36px;border-radius:8px}
+  .ic svg{width:16px;height:16px}
+
+  /* ── Toast stays in view above bottom nav ── */
+  #toast{
+    left:12px;right:12px;
+    bottom:calc(var(--mob-nav-h) + 10px);
+  }
+
+  /* ── Form: single column ── */
+  form{
+    grid-template-columns:1fr;
+    gap:12px;
+  }
+  form .btn{
+    justify-self:stretch;
+    width:100%;
+    height:44px;
+    font-size:14px;
+  }
+  .pair{
+    grid-column:auto;
+    grid-template-columns:1fr;
+    max-width:none;
+    gap:12px;
+  }
+
+  /* ── Form inputs bigger for touch ── */
+  input,select,textarea{
+    height:44px;
+    font-size:15px;
+    border-radius:10px;
+  }
+  textarea{height:auto;min-height:80px}
+  .btn{height:44px;font-size:14px}
+  td .btn{height:34px;font-size:12px;padding:0 10px}
+  td input{height:34px;font-size:13px}
+
+  /* ── Form card more padding ── */
+  .form-card{padding:16px}
+  .form-card h2{font-size:15px;margin-bottom:14px}
+
+  /* ── Table: smaller padding, still scrollable ── */
+  .tbl-toolbar{padding:10px 12px;gap:8px}
+  .search-box{padding:5px 10px}
+  th{padding:9px 12px;font-size:10px}
+  td{padding:10px 12px;font-size:12px}
+
+  /* ── Charts: single column ── */
+  .chart-row{grid-template-columns:1fr;gap:12px;margin:14px 0}
+  .chart-card{padding:14px 16px}
+
+  /* ── Two-panel layout: stack ── */
+  .two{grid-template-columns:1fr;gap:14px}
+  .split{grid-template-columns:1fr;gap:14px}
+  .record-grid{grid-template-columns:1fr}
+
+  /* ── Progress bars: compress columns ── */
+  .bar{
+    grid-template-columns:minmax(0,1fr) 1.2fr 60px;
+    gap:8px;
+    font-size:12px;
+  }
+
+  /* ── Panel ── */
+  .panel{padding:14px 16px}
+  .panel h2{font-size:13px}
+
+  /* ── Invoice line table ── */
+  #inv-line-tbl td{padding:5px 6px}
+  #inv-line-tbl input[type=number],#inv-line-tbl input[type=text]{width:70px;height:34px}
+  #inv-line-tbl select{height:34px;min-width:130px}
+
+  /* ── Quick actions ── */
+  .quick-actions{
+    gap:8px;
+  }
+  .quick-actions .btn{
+    flex:1 1 calc(50% - 4px);
+    min-width:0;
+    justify-content:center;
+    font-size:12px;
+    padding:0 10px;
+    height:40px;
+  }
+
+  /* ── Section title ── */
+  .section-title{font-size:13px;margin:16px 0 10px}
+
+  /* ── Barcode labels: single col ── */
+  .barcode-labels{grid-template-columns:1fr}
+}
+
+/* ── Safe area (iPhone notch / home bar) ── */
+@supports(padding:max(0px)){
+  @media(max-width:720px){
+    header{padding-left:max(14px, env(safe-area-inset-left));padding-right:max(14px, env(safe-area-inset-right))}
+    nav{padding-bottom:max(0px, env(safe-area-inset-bottom));height:calc(var(--mob-nav-h) + env(safe-area-inset-bottom))}
+    body{padding-bottom:calc(var(--mob-nav-h) + env(safe-area-inset-bottom))}
+    #toast{bottom:calc(var(--mob-nav-h) + env(safe-area-inset-bottom) + 10px)}
+    main{padding-left:max(14px, env(safe-area-inset-left));padding-right:max(14px, env(safe-area-inset-right))}
+  }
+}
+
+/* ── Extra small (narrow phones ≤ 400px) ── */
+@media(max-width:400px){
+  .cards{grid-template-columns:repeat(2,1fr);gap:8px}
+  .card{padding:12px 10px}
+  .card strong{font-size:20px}
+  .hdr-title strong{font-size:12px}
+  nav button{min-width:52px;padding:5px 7px}
+}
