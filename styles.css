@@ -382,7 +382,7 @@ td input{height:30px}
    MOBILE DRAWER + OVERLAY
 ══════════════════════════════════════════════════════ */
 .mob-overlay{
-  display:none;
+  display:none; /* shown via JS style.display */
   position:fixed;inset:0;
   background:#000000aa;
   z-index:290;
@@ -394,7 +394,7 @@ td input{height:30px}
 .mob-overlay.open{opacity:1}
 
 .mob-drawer{
-  display:none;
+  display:flex; /* always flex, hidden off-screen via transform */
   position:fixed;
   top:0;bottom:0;left:0;
   width:min(300px, 85vw);
@@ -405,10 +405,11 @@ td input{height:30px}
   transform:translateX(-100%);
   transition:transform .3s cubic-bezier(.4,0,.2,1);
   box-shadow:4px 0 32px #00000040;
-  /* notch / safe area */
   padding-left:env(safe-area-inset-left,0px);
+  /* hidden from screen readers until open */
+  visibility:hidden;
 }
-.mob-drawer.open{transform:translateX(0)}
+.mob-drawer.open{transform:translateX(0);visibility:visible}
 
 /* Drawer header */
 .mob-drawer-header{
@@ -506,7 +507,6 @@ td input{height:30px}
   /* Show hamburger, hide desktop sidebar */
   .burger-btn{display:flex}
   nav{display:none}
-  .mob-overlay,.mob-drawer{display:flex}
 
   /* Body: simple column, no bottom padding needed */
   body{

@@ -869,9 +869,11 @@ function render() {
   if (!burgerBtn || !drawerEl || !overlayEl) return;
 
   function openDrawer() {
-    drawerEl.classList.add('open');
     overlayEl.style.display = 'block';
-    requestAnimationFrame(() => overlayEl.classList.add('open'));
+    requestAnimationFrame(() => {
+      drawerEl.classList.add('open');
+      overlayEl.classList.add('open');
+    });
     drawerEl.setAttribute('aria-hidden', 'false');
     burgerBtn.classList.add('open');
     burgerBtn.setAttribute('aria-expanded', 'true');
@@ -886,7 +888,7 @@ function render() {
     burgerBtn.classList.remove('open');
     burgerBtn.setAttribute('aria-expanded', 'false');
     document.body.style.overflow = '';
-    setTimeout(() => { overlayEl.style.display = ''; }, 300);
+    setTimeout(() => { overlayEl.style.display = ''; }, 320);
     burgerBtn.focus();
   }
 
