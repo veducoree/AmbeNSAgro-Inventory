@@ -67,19 +67,17 @@ header{
   box-shadow:0 1px 3px #0000000a;
   position:sticky;top:0;z-index:100;
 }
-/* Header logo — remove white bg via multiply blend */
+/* Header logo */
 .logo{
   height:38px;width:auto;max-width:120px;object-fit:contain;
-  mix-blend-mode:multiply;        /* white bg disappears on light card bg */
 }
+/* Dark mode: header bg is dark, boost logo brightness slightly */
 :root[data-theme=dark] .logo{
-  mix-blend-mode:screen;
-  filter:brightness(1.15) contrast(1.05);
+  filter:brightness(1.1) drop-shadow(0 0 0px transparent);
 }
 @media(prefers-color-scheme:dark){
   :root:not([data-theme=light]) .logo{
-    mix-blend-mode:screen;
-    filter:brightness(1.15) contrast(1.05);
+    filter:brightness(1.1);
   }
 }
 .hdr-title{flex:1;min-width:0}
@@ -116,8 +114,6 @@ nav{
 }
 .nav-logo img{
   height:34px;width:auto;max-width:110px;object-fit:contain;
-  mix-blend-mode:screen;           /* remove white bg on dark nav */
-  filter:brightness(1.15) saturate(1.1);
 }
 .nav-section{
   font-size:10px;font-weight:700;letter-spacing:.1em;
@@ -442,8 +438,6 @@ td input{height:30px}
 }
 .mob-drawer-logo{
   height:34px;width:auto;max-width:90px;object-fit:contain;flex-shrink:0;
-  mix-blend-mode:screen;
-  filter:brightness(1.15) saturate(1.1);
 }
 .mob-drawer-title{flex:1;min-width:0}
 .mob-drawer-title strong{display:block;font-size:13px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
