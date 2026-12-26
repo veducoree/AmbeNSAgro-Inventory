@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ambe NS Agro Inventory</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+
+<!-- ── Header ── -->
+<header>
+  <img class="logo" onerror="this.style.display='none'" src="logo-ambe.webp" alt="Ambe Natural logo">
+  <div class="hdr-title">
+    <strong>Ambe NS Agro Products</strong>
+    <small>Inventory Management Portal &nbsp;·&nbsp; FY 2026-27</small>
+  </div>
+  <div class="hdr-right">
+    <span class="hdr-date" id="hdr-date"></span>
+    <button class="theme-btn" id="theme-toggle" title="Toggle dark mode">
+      <svg viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+    </button>
+    <button class="hdr-btn" data-p="Backup">
+      <svg viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></svg>
+      Export
+    </button>
+    <button class="hdr-btn primary" data-p="Stock In">
+      <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+      Add Stock
+    </button>
+  </div>
+</header>
+
+<!-- ── Sidebar ── -->
+<nav id="nav">
+  <div class="nav-logo">
+    <img src="logo-ambe.webp" alt="Ambe Natural" onerror="this.parentNode.style.display='none'">
+  </div>
+</nav>
+
+<!-- ── Main ── -->
+<main>
+  <div id="alerts"></div>
+  <div id="msg" role="status"></div>
+  <div id="view"></div>
+</main>
+
+<!-- ── Toast container ── -->
+<div id="toast"></div>
+
+
+  <script src="app.js"></script>
+</body>
+</html>
