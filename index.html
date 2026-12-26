@@ -12,9 +12,13 @@
 </head>
 <body>
 
-
 <!-- ── Header ── -->
 <header>
+  <!-- Hamburger: only visible on mobile -->
+  <button class="burger-btn" id="burger-btn" aria-label="Open menu" aria-expanded="false" aria-controls="mob-drawer">
+    <span></span><span></span><span></span>
+  </button>
+
   <img class="logo" onerror="this.style.display='none'" src="logo-ambe.webp" alt="Ambe Natural logo">
   <div class="hdr-title">
     <strong>Ambe NS Agro Products</strong>
@@ -36,12 +40,30 @@
   </div>
 </header>
 
-<!-- ── Sidebar ── -->
+<!-- ── Desktop Sidebar ── -->
 <nav id="nav">
   <div class="nav-logo">
     <img src="logo-ambe.webp" alt="Ambe Natural" onerror="this.parentNode.style.display='none'">
   </div>
 </nav>
+
+<!-- ── Mobile Drawer Overlay ── -->
+<div class="mob-overlay" id="mob-overlay" aria-hidden="true"></div>
+
+<!-- ── Mobile Drawer ── -->
+<aside class="mob-drawer" id="mob-drawer" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Navigation menu">
+  <div class="mob-drawer-header">
+    <img src="logo-ambe.webp" alt="Ambe Natural" onerror="this.style.display='none'" class="mob-drawer-logo">
+    <div class="mob-drawer-title">
+      <strong>Ambe NS Agro</strong>
+      <small>Inventory Portal · FY 2026-27</small>
+    </div>
+    <button class="mob-drawer-close" id="drawer-close" aria-label="Close menu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+  <div class="mob-drawer-nav" id="mob-nav"></div>
+</aside>
 
 <!-- ── Main ── -->
 <main>
@@ -53,7 +75,6 @@
 <!-- ── Toast container ── -->
 <div id="toast"></div>
 
-
-  <script src="app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>

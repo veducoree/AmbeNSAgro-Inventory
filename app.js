@@ -831,17 +831,23 @@ const NAV_GROUPS = [
 /* ═══════════════════════════════════════════
    Render
 ═══════════════════════════════════════════ */
-function render() {
-  // Sidebar
-  let navHtml = '';
+function buildNavHtml(currentPage) {
+  let html = '';
   NAV_GROUPS.forEach(g => {
-    navHtml += `<div class="nav-section">${g.label}</div>`;
+    html += `<div class="nav-section">${g.label}</div>`;
     g.items.forEach(p => {
-      navHtml += `<button data-p="${p}" aria-current="${p === page}">${icon(p)}${p}</button>`;
+      html += `<button data-p="${p}" aria-current="${p === currentPage}">${icon(p)}${p}</button>`;
     });
   });
-  $('#nav').innerHTML = navHtml;
+  return html;
+}
 
+function render() {
+  // Desktop sidebar
+  $('#nav').innerHTML = buildNavHtml(page);
+  // Mobile drawer nav (keep in sync)
+  const mobNav = document.getElementById('mob-nav');
+  if (mobNav) mobNav.innerHTML = buildNavHtml(page);
   // Page header
   const pageIconHtml = `<div class="page-icon">${icon(page)}</div>`;
   const viewEl = $('#view');
@@ -850,6 +856,66 @@ function render() {
   renderAlerts();
   if (page === 'Invoices') initInvoices();
 }
+
+/* ═══════════════════════════════════════════
+   Mobile Hamburger Drawer
+═══════════════════════════════════════════ */
+(function initDrawer() {
+  const burgerBtn  = document.getElementById('burger-btn');
+  const drawerEl   = document.getElementById('mob-drawer');
+  const overlayEl  = document.getElementById('mob-overlay');
+  const closeBtn   = document.getElementById('drawer-close');
+  const mobNavEl   = document.getElementById('mob-nav');
+  if (!burgerBtn || !drawerEl || !overlayEl) return;
+
+  function openDrawer() {
+    drawerEl.classList.add('open');
+    overlayEl.style.display = 'block';
+    requestAnimationFrame(() => overlayEl.classList.add('open'));
+    drawerEl.setAttribute('aria-hidden', 'false');
+    burgerBtn.classList.add('open');
+    burgerBtn.setAttribute('aria-expanded', 'true');
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => closeBtn && closeBtn.focus(), 60);
+  }
+
+  function closeDrawer() {
+    drawerEl.classList.remove('open');
+    overlayEl.classList.remove('open');
+    drawerEl.setAttribute('aria-hidden', 'true');
+    burgerBtn.classList.remove('open');
+    burgerBtn.setAttribute('aria-expanded', 'false');
+    document.body.style.overflow = '';
+    setTimeout(() => { overlayEl.style.display = ''; }, 300);
+    burgerBtn.focus();
+  }
+
+  burgerBtn.addEventListener('click', () => {
+    drawerEl.classList.contains('open') ? closeDrawer() : openDrawer();
+  });
+
+  if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+  overlayEl.addEventListener('click', closeDrawer);
+
+  // Close after nav tap (item selected)
+  if (mobNavEl) mobNavEl.addEventListener('click', e => {
+    if (e.target.closest('[data-p]')) closeDrawer();
+  });
+
+  // Escape key closes drawer
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && drawerEl.classList.contains('open')) closeDrawer();
+  });
+
+  // Swipe-left gesture to close
+  let touchStartX = 0;
+  drawerEl.addEventListener('touchstart', e => {
+    touchStartX = e.touches[0].clientX;
+  }, { passive: true });
+  drawerEl.addEventListener('touchend', e => {
+    if (touchStartX - e.changedTouches[0].clientX > 60) closeDrawer();
+  }, { passive: true });
+})();
 
 /* ═══════════════════════════════════════════
    Header date
