@@ -544,6 +544,7 @@ td input{height:30px}
   .hdr-title strong{font-size:13px}
   .hdr-title small{display:none}
   .hdr-title{display:none}
+  .hdr-right{margin-left:auto}
   .hdr-date{display:none}
   .hdr-right{gap:6px}
 
